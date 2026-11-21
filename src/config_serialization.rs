@@ -40,7 +40,7 @@ pub struct ConfigDto {
 
 impl ConfigDto {
     // java: public ConfigDto(Config config) { this(stringifyColor(...), ..., config.fadeInDuration, config.fadeOutDuration); }
-    fn from_config(config: &Config) -> ConfigDto {
+    pub(crate) fn from_config(config: &Config) -> ConfigDto {
         ConfigDto {
             background: Some(Self::stringify_color(config.background_color)),
             bar: Some(Self::stringify_color(config.bar_color)),
@@ -53,7 +53,7 @@ impl ConfigDto {
     }
 
     // java: public Config toConfig() { return new Config(parseColor(...), ..., fadeIn, fadeOut); }
-    fn to_config(&self) -> Config {
+    pub(crate) fn to_config(&self) -> Config {
         Config::new(
             Self::parse_color(self.background.as_deref(), Config::default().background_color),
             Self::parse_color(self.bar.as_deref(), Config::default().bar_color),
@@ -69,7 +69,7 @@ impl ConfigDto {
     }
 
     // java: private static String stringifyColor(int color) { return Util.padStart(Integer.toString(color, 16), 6, '0'); }
-    fn stringify_color(color: i32) -> String {
+    pub(crate) fn stringify_color(color: i32) -> String {
         util::pad_start(&format!("{:x}", color), 6, '0')
     }
 
@@ -77,7 +77,7 @@ impl ConfigDto {
     //   if (value == null) return fallback;
     //   try { return Integer.parseInt(value, 16); }
     //   catch (NumberFormatException ignored) { LOGGER.warn("[Dark Loading Screen] Failed to parse config color '{}'", value); return fallback; } }
-    fn parse_color(value: Option<&str>, fallback: i32) -> i32 {
+    pub(crate) fn parse_color(value: Option<&str>, fallback: i32) -> i32 {
         match value {
             None => fallback,
             Some(value) => match i32::from_str_radix(value, 16) {

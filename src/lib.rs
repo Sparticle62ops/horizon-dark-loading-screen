@@ -26,3 +26,5 @@ pub mod mixin;
 pub mod preview;
 pub mod gui;
 pub mod seams;
+#[cfg(test)]
+pub mod tests;
