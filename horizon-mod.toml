@@ -1,0 +1,29 @@
+id = "dark_loading_screen"
+name = "Dark Loading Screen"
+version = "1.6.20"
+description = """Dark Loading Screen for Horizon: the loading overlay, splash and
+relog screens respect the client's dark-theme setting instead of flashing white.
+Exact 1:1 Rust translation of Dark Loading Screen by A5b84
+(github.com/A5b84/dark-loading-screen, v1.6.20, LGPL-3.0-only); the upstream
+license and credit are carried.
+
+The config surface (7 entries as Horizon settings) and the 1:1 logic core are
+ported and tested against Horizon f00125f61f794aaa3d4e950d301f353b35b6ee3d,
+horizon-mixins e59da9094f0c2fdda6c627fe9eff22dec6a906f0 and mod API 0.2.
+Honest status: the overlay blit wiring waits on a Horizon client loading-screen
+surface, so nothing changes on screen yet.
+
+Licence: LGPL-3.0-only (upstream, carried, with the upstream notice and credit
+to A5b84). Source: https://github.com/Sparticle62ops/horizon-dark-loading-screen
+"""
+authors = ["A5b84", "sparticle"]
+license = "LGPL-3.0-only"
+homepage = "https://github.com/Sparticle62ops/horizon-dark-loading-screen"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "f00125f61f794aaa3d4e950d301f353b35b6ee3d"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
