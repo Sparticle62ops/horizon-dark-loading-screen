@@ -7,11 +7,12 @@ Exact 1:1 Rust translation of Dark Loading Screen by A5b84
 (github.com/A5b84/dark-loading-screen, v1.6.20, LGPL-3.0-only); the upstream
 license and credit are carried.
 
-The config surface (7 entries as Horizon settings) and the 1:1 logic core are
-ported and tested against Horizon f00125f61f794aaa3d4e950d301f353b35b6ee3d,
-horizon-mixins e59da9094f0c2fdda6c627fe9eff22dec6a906f0 and mod API 0.2.
-Honest status: the overlay blit wiring waits on a Horizon client loading-screen
-surface, so nothing changes on screen yet.
+The 1:1 logic core is ported and tested against Horizon
+66610a21ef0f07dd79a9c333f58d96a10c3b4186, horizon-mixins
+4b21053b491513f3991272cca1898e39889de06c and mod API 0.2. Config is read from
+the mod's config file; no settings UI is wired. Honest status: the overlay
+blit wiring waits on a Horizon client loading-screen surface, so nothing
+changes on screen yet.
 
 Licence: LGPL-3.0-only (upstream, carried, with the upstream notice and credit
 to A5b84). Source: https://github.com/Sparticle62ops/horizon-dark-loading-screen
