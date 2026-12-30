@@ -1,6 +1,6 @@
 [package]
 name = "horizon-mod-dark-loading-screen"
-version = "0.1.0"
+version = "1.6.20"
 edition = "2024"
 license = "LGPL-3.0-only"
 publish = false
